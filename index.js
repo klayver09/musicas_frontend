@@ -1,5 +1,3 @@
-
-
 const urlBackend = "http://localhost:3000";
 const listaMusicas = document.querySelector("#listaMusicas");
 
@@ -24,10 +22,29 @@ async function buscarMusicas() {
                 <a href="editar.html?id=${musica.id}">
                     Editar
                 </a>
+                <button class="apagar" onclick="apagarMusica(${musica.id})">Apagar</button>
             </div>
         `;
     });
 }
 buscarMusicas()
 
+async function apagarMusica(id) {
+
+    const confirmou = confirm("Tem certeza que quer apagar essa música?");
+
+    if (!confirmou) {
+        return;
+    }
+
+    const resposta = await fetch(`${urlBackend}/apagar/${id}`, {
+        method: "DELETE"
+    });
+
+    const mensagem = await resposta.json();
+
+    alert(mensagem.mensagem);
+
+    buscarMusicas();
+}
 
