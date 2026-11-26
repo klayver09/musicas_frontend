@@ -45,6 +45,7 @@ async function apagarMusica(id) {
 
     alert(mensagem.mensagem);
 
-    buscarMusicas();
+    
 }
 
+buscarMusicas();
