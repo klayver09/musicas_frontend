@@ -1,4 +1,4 @@
-const urlBackend = "http://localhost:3000";
+const urlBackend = "https://musicasbackend-henna.vercel.app";
 
 const parametros = new URLSearchParams(window.location.search);
 const id = parametros.get("id");
@@ -46,6 +46,8 @@ async function salvarAlteracoes() {
     const mensagem = await resposta.json();
 
     alert(mensagem.mensagem);
+
+    window.location.href = "index.html";
 }
 
 botaoSalvar.addEventListener("click", salvarAlteracoes);
